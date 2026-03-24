@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PDV Simples</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      flex: 1;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 15px;
+      background: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .remove {
+      background: red;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>PDV - Ponto de Venda</h1>
+
+  <div class="form">
+    <input type="text" id="produto" placeholder="Produto">
+    <input type="number" id="preco" placeholder="Preço">
+    <input type="number" id="quantidade" placeholder="Qtd">
+    <button onclick="adicionarProduto()">Adicionar</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Preço</th>
+        <th>Qtd</th>
+        <th>Total</th>
+        <th>Ação</th>
+      </tr>
+    </thead>
+    <tbody id="lista"></tbody>
+  </table>
+
+  <div class="total">Total: R$ <span id="total">0.00</span></div>
+</div>
+
+<script>
+  let total = 0;
+
+  function adicionarProduto() {
+    const produto = document.getElementById('produto').value;
+    const preco = parseFloat(document.getElementById('preco').value);
+    const quantidade = parseInt(document.getElementById('quantidade').value);
+
+    if (!produto || !preco || !quantidade) {
+      alert('Preencha todos os campos');
+      return;
+    }
+
+    const subtotal = preco * quantidade;
+    total += subtotal;
+
+    const tabela = document.getElementById('lista');
+    const linha = document.createElement('tr');
+
+    linha.innerHTML = `
+      <td>${produto}</td>
+      <td>R$ ${preco.toFixed(2)}</td>
+      <td>${quantidade}</td>
+      <td>R$ ${subtotal.toFixed(2)}</td>
+      <td><button class="remove" onclick="removerProduto(this, ${subtotal})">X</button></td>
+    `;
+
+    tabela.appendChild(linha);
+
+    atualizarTotal();
+
+    document.getElementById('produto').value = '';
+    document.getElementById('preco').value = '';
+    document.getElementById('quantidade').value = '';
+  }
+
+  function removerProduto(botao, valor) {
+    botao.parentElement.parentElement.remove();
+    total -= valor;
+    atualizarTotal();
+  }
+
+  function atualizarTotal() {
+    document.getElementById('total').innerText = total.toFixed(2);
+  }
+</script>
+
+</body>
+</html>
